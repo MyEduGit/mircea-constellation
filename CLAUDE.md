@@ -1,3 +1,7 @@
+> **Every AI: read [AGENTS.md](./AGENTS.md) first.** It lists the shared places (Obsidian first, then GitHub, Drive, Notion) and the rules for every AI. Added 16 Dec 2026.
+
+@AGENTS.md
+
 # CLAUDE.md — Session-durable instructions for this repository
 
 Instructions in this file are inherited by every Claude session working
