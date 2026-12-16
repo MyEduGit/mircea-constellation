@@ -46,7 +46,7 @@ These are two separate sources and must never be blended.
 
 | Source | What it is | Where it lives |
 |--------|------------|----------------|
-| **Messages to Stephanos** | Dr Emanoil Geaboc's (SDA, Romanian) sermon recordings, held in the `messagestostephanos` / `messagetostephanos` Gmail archive | `channels/jabbokriver/`, JRP pipeline |
+| **Messages to Stephanos** | Dr Emanoil Geaboc's (SDA, Romanian) sermon recordings, held in the `messagetostephanos@gmail.com` Gmail archive | `channels/jabbokriver/`, JRP pipeline |
 | **Melchizedek Truth** | The Urantia Book teaching series (Machiventa Melchizedek, *God Never Said That*) | `channels/johnmark/`, URANTiOS |
 
 **Rules:**
