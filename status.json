@@ -16,7 +16,7 @@
   "amep":         { "status": "ok" },
   "gabriel":      { "status": "ok" },
 
-  "nemoclaw_observer": {
+  "openclaw_observer": {
     "status":           "ok",
     "version":          "1.0.0",
     "last_run":         null,

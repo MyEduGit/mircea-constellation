@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-NemoClaw Observer — hetzy_phd.py autopatcher
+OpenClaw Observer — hetzy_phd.py autopatcher
 
 Finds the real hetzy_phd.py on the VPS and adds the /dashboard
 and /status Telegram command handlers automatically.
@@ -25,7 +25,7 @@ import shutil
 import datetime
 
 IMPORT_LINE = (
-    "from nemoclaw_observer.telegram_handler import "
+    "from openclaw_observer.telegram_handler import "
     "handle_dashboard_command, handle_status_command"
 )
 
@@ -35,7 +35,7 @@ HANDLER_LINES = [
 ]
 
 COMMON_LOCATIONS = [
-    "/opt/nemoclaw/hetzy_phd.py",
+    "/opt/openclaw/hetzy_phd.py",
     "/opt/hetzy_phd.py",
     "/home/mircea/hetzy_phd.py",
     "/root/hetzy_phd.py",

@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # =============================================================================
-# NemoClaw Observer — One-shot VPS deploy script
+# OpenClaw Observer — One-shot VPS deploy script
 # Run this on 46.225.51.30 as the user that runs your bots.
 #
 # Usage:
-#   curl -sSL https://raw.githubusercontent.com/MyEduGit/mircea-constellation/claude/nemoclaw-observer-dashboard-sfT8m/nemoclaw_observer/deploy.sh | bash
+#   curl -sSL https://raw.githubusercontent.com/MyEduGit/mircea-constellation/claude/openclaw-observer-dashboard-sfT8m/openclaw_observer/deploy.sh | bash
 # OR clone first and run locally:
-#   bash /opt/nemoclaw/nemoclaw_observer/deploy.sh
+#   bash /opt/openclaw/openclaw_observer/deploy.sh
 # =============================================================================
 set -euo pipefail
 
-BRANCH="claude/nemoclaw-observer-dashboard-sfT8m"
-INSTALL_DIR="/opt/nemoclaw"
+BRANCH="claude/openclaw-observer-dashboard-sfT8m"
+INSTALL_DIR="/opt/openclaw"
 REPO_URL="https://github.com/MyEduGit/mircea-constellation.git"
 ENV_FILE="$INSTALL_DIR/.env"
 
@@ -22,7 +22,7 @@ fail() { echo -e "${RED}[FAIL]${NC} $*"; exit 1; }
 
 echo ""
 echo "============================================="
-echo " NemoClaw Observer — VPS Deploy"
+echo " OpenClaw Observer — VPS Deploy"
 echo "============================================="
 echo ""
 
@@ -42,13 +42,13 @@ fi
 # ── Step 2: Python dependencies ───────────────────────────────────────────────
 echo ""
 echo "Installing Python dependencies..."
-pip3 install -q -r "$INSTALL_DIR/nemoclaw_observer/requirements.txt"
+pip3 install -q -r "$INSTALL_DIR/openclaw_observer/requirements.txt"
 ok "Python deps installed (requests, psycopg2-binary, redis)"
 
 # ── Step 3: .env setup ────────────────────────────────────────────────────────
 echo ""
 if [ ! -f "$ENV_FILE" ]; then
-  cp "$INSTALL_DIR/nemoclaw_observer/config.env.example" "$ENV_FILE"
+  cp "$INSTALL_DIR/openclaw_observer/config.env.example" "$ENV_FILE"
   warn ".env created at $ENV_FILE"
   echo ""
   echo "  *** ACTION REQUIRED — fill in these values in $ENV_FILE:"
@@ -57,7 +57,7 @@ if [ ! -f "$ENV_FILE" ]; then
   echo "    TELEGRAM_TOKEN=your_bot_token_from_BotFather"
   echo "    TELEGRAM_CHAT=828807562"
   echo ""
-  echo "  Then re-run this script: bash $INSTALL_DIR/nemoclaw_observer/deploy.sh"
+  echo "  Then re-run this script: bash $INSTALL_DIR/openclaw_observer/deploy.sh"
   echo ""
   exit 0
 fi
@@ -73,13 +73,13 @@ set +a
 echo ""
 echo "Applying database schema to PostgreSQL..."
 if command -v psql &>/dev/null; then
-  psql "$PG_DSN" -f "$INSTALL_DIR/nemoclaw_observer/schema.sql" \
-    && ok "Schema applied — nemoclaw_dashboard_log table ready" \
+  psql "$PG_DSN" -f "$INSTALL_DIR/openclaw_observer/schema.sql" \
+    && ok "Schema applied — openclaw_dashboard_log table ready" \
     || warn "Schema apply failed — check PG_DSN in .env and try manually:"
-  echo "  psql \"$PG_DSN\" -f $INSTALL_DIR/nemoclaw_observer/schema.sql"
+  echo "  psql \"$PG_DSN\" -f $INSTALL_DIR/openclaw_observer/schema.sql"
 else
   warn "psql not found — apply schema manually:"
-  echo "  psql \"$PG_DSN\" -f $INSTALL_DIR/nemoclaw_observer/schema.sql"
+  echo "  psql \"$PG_DSN\" -f $INSTALL_DIR/openclaw_observer/schema.sql"
 fi
 
 # ── Step 5: Smoke test ────────────────────────────────────────────────────────
@@ -87,7 +87,7 @@ echo ""
 echo "Running smoke test (print mode — no Telegram, no DB write)..."
 echo "--------------------------------------------------------------"
 cd "$INSTALL_DIR"
-python3 nemoclaw_observer/observer.py
+python3 openclaw_observer/observer.py
 echo "--------------------------------------------------------------"
 ok "Smoke test complete"
 
@@ -98,11 +98,11 @@ echo " Deploy complete. Two steps remain:"
 echo "============================================="
 echo ""
 echo "  1. Import n8n workflow (run this next):"
-echo "     bash $INSTALL_DIR/nemoclaw_observer/n8n_import.sh"
+echo "     bash $INSTALL_DIR/openclaw_observer/n8n_import.sh"
 echo ""
 echo "  2. Wire /dashboard into hetzy_phd.py (run this next):"
-echo "     python3 $INSTALL_DIR/nemoclaw_observer/hetzy_phd_patch.py /path/to/hetzy_phd.py"
+echo "     python3 $INSTALL_DIR/openclaw_observer/hetzy_phd_patch.py /path/to/hetzy_phd.py"
 echo ""
 echo "  Full dashboard test (posts to Telegram):"
-echo "     cd $INSTALL_DIR && python3 nemoclaw_observer/observer.py telegram"
+echo "     cd $INSTALL_DIR && python3 openclaw_observer/observer.py telegram"
 echo ""

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-NemoClaw Observer — Mission Control Dashboard Agent
+OpenClaw Observer — Mission Control Dashboard Agent
 
 Monitors all 5 layers of the Mircea/JRP mission stack and generates
 a human-readable, Telegram-ready status dashboard.
@@ -8,7 +8,7 @@ a human-readable, Telegram-ready status dashboard.
 Layers covered
 --------------
 1. VPS (Hetzy / 46.225.51.30)  — n8n, PostgreSQL, Redis, Qdrant
-2. Local (iMac M4 / NemoClaw)  — Ollama models
+2. Local (iMac M4 / OpenClaw)  — Ollama models
 3. Agents                       — active OpenClaw / n8n workflows
 4. LLMs in use                  — Z.ai spend cap, Ollama free tier
 5. Connected apps               — Telegram bot, Qdrant API, PostgreSQL port
@@ -32,7 +32,7 @@ import datetime
 
 import requests
 
-log = logging.getLogger("NemoClawObserver")
+log = logging.getLogger("OpenClawObserver")
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -145,7 +145,7 @@ def check_qdrant() -> dict:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Layer 2 — Local (iMac M4 / NemoClaw)
+# Layer 2 — Local (iMac M4 / OpenClaw)
 # ─────────────────────────────────────────────────────────────────────────────
 
 def check_ollama() -> dict:
@@ -199,13 +199,13 @@ def check_zai_spend() -> dict:
 # ─────────────────────────────────────────────────────────────────────────────
 
 def _store_snapshot(rows: list) -> None:
-    """Append dashboard snapshot rows to nemoclaw_dashboard_log."""
+    """Append dashboard snapshot rows to openclaw_dashboard_log."""
     try:
         import psycopg2
         conn = psycopg2.connect(PG_DSN, connect_timeout=5)
         cur  = conn.cursor()
         cur.execute("""
-            CREATE TABLE IF NOT EXISTS nemoclaw_dashboard_log (
+            CREATE TABLE IF NOT EXISTS openclaw_dashboard_log (
                 id        SERIAL PRIMARY KEY,
                 timestamp TIMESTAMPTZ NOT NULL DEFAULT NOW(),
                 layer     TEXT        NOT NULL,
@@ -216,7 +216,7 @@ def _store_snapshot(rows: list) -> None:
         """)
         for row in rows:
             cur.execute(
-                "INSERT INTO nemoclaw_dashboard_log "
+                "INSERT INTO openclaw_dashboard_log "
                 "(timestamp, layer, service, status, note) VALUES (NOW(),%s,%s,%s,%s)",
                 (row["layer"], row["service"], row["status"], row.get("note", "")),
             )
@@ -258,7 +258,7 @@ def build_dashboard() -> tuple:
     alerts = [r for r in rows if r["status"] in ("error", "warn")]
 
     lines = [
-        "## NemoClaw Mission Dashboard",
+        "## OpenClaw Mission Dashboard",
         f"**Generated:** {ts}",
         "",
         "### \U0001f7e2 HEALTHY | \U0001f7e1 WARNING | \U0001f534 ERROR",
@@ -352,7 +352,7 @@ def run(output: str = "print") -> str:
     -------
     str  The Markdown dashboard string.
     """
-    log.info("NemoClaw Observer starting dashboard run (output=%s)", output)
+    log.info("OpenClaw Observer starting dashboard run (output=%s)", output)
     dashboard, rows = build_dashboard()
     _store_snapshot(rows)
 

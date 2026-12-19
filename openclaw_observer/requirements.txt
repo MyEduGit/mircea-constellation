@@ -1,4 +1,4 @@
-# NemoClaw Observer — Python dependencies
+# OpenClaw Observer — Python dependencies
 # Install: pip3 install -r requirements.txt
 
 requests>=2.31

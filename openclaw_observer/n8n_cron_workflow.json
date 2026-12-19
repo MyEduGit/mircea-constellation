@@ -1,7 +1,7 @@
 {
-  "name": "NemoClaw Observer — 6hr Dashboard",
+  "name": "OpenClaw Observer — 6hr Dashboard",
   "active": true,
-  "tags": ["nemoclaw", "monitoring", "observer"],
+  "tags": ["openclaw", "monitoring", "observer"],
   "settings": {
     "executionOrder": "v1",
     "saveManualExecutions": true,
@@ -30,21 +30,21 @@
       "typeVersion": 1,
       "position": [240, 480],
       "parameters": {
-        "path": "nemoclaw-dashboard",
+        "path": "openclaw-dashboard",
         "method": "GET",
         "responseMode": "lastNode",
         "options": {}
       },
-      "webhookId": "nemoclaw-dashboard"
+      "webhookId": "openclaw-dashboard"
     },
     {
       "id": "run-observer",
-      "name": "Run NemoClaw Observer",
+      "name": "Run OpenClaw Observer",
       "type": "n8n-nodes-base.executeCommand",
       "typeVersion": 1,
       "position": [480, 380],
       "parameters": {
-        "command": "cd /opt/nemoclaw && python3 nemoclaw_observer/observer.py telegram 2>&1"
+        "command": "cd /opt/openclaw && python3 openclaw_observer/observer.py telegram 2>&1"
       }
     },
     {
@@ -80,7 +80,7 @@
             { "name": "chat_id", "value": "={{ $env.TELEGRAM_CHAT }}" },
             {
               "name": "text",
-              "value": "=\ud83d\udd34 *NemoClaw Observer* cron run FAILED\n\nTime: {{ $now.toFormat('yyyy-MM-dd HH:mm') }} AEDT\nExit code: {{ $json.exitCode }}\n\nCheck: `ssh 46.225.51.30` and inspect logs at `/opt/nemoclaw/observer.log`"
+              "value": "=\ud83d\udd34 *OpenClaw Observer* cron run FAILED\n\nTime: {{ $now.toFormat('yyyy-MM-dd HH:mm') }} AEDT\nExit code: {{ $json.exitCode }}\n\nCheck: `ssh 46.225.51.30` and inspect logs at `/opt/openclaw/observer.log`"
             },
             { "name": "parse_mode", "value": "Markdown" }
           ]
@@ -101,12 +101,12 @@
   ],
   "connections": {
     "Every 6 Hours": {
-      "main": [[{ "node": "Run NemoClaw Observer", "type": "main", "index": 0 }]]
+      "main": [[{ "node": "Run OpenClaw Observer", "type": "main", "index": 0 }]]
     },
     "Manual Webhook Trigger": {
-      "main": [[{ "node": "Run NemoClaw Observer", "type": "main", "index": 0 }]]
+      "main": [[{ "node": "Run OpenClaw Observer", "type": "main", "index": 0 }]]
     },
-    "Run NemoClaw Observer": {
+    "Run OpenClaw Observer": {
       "main": [[{ "node": "Success?", "type": "main", "index": 0 }]]
     },
     "Success?": {

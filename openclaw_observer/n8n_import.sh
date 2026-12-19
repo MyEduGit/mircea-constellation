@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# NemoClaw Observer — n8n workflow import via REST API
+# OpenClaw Observer — n8n workflow import via REST API
 # No browser / UI required.
 #
 # Prerequisites:
@@ -10,12 +10,12 @@
 # Usage:
 #   N8N_API_KEY=your_key bash n8n_import.sh
 # OR set N8N_API_KEY in your .env and run:
-#   source /opt/nemoclaw/.env && bash /opt/nemoclaw/nemoclaw_observer/n8n_import.sh
+#   source /opt/openclaw/.env && bash /opt/openclaw/openclaw_observer/n8n_import.sh
 # =============================================================================
 set -euo pipefail
 
-INSTALL_DIR="/opt/nemoclaw"
-WORKFLOW_FILE="$INSTALL_DIR/nemoclaw_observer/n8n_cron_workflow.json"
+INSTALL_DIR="/opt/openclaw"
+WORKFLOW_FILE="$INSTALL_DIR/openclaw_observer/n8n_cron_workflow.json"
 N8N_URL="http://46.225.51.30:5678"
 
 GREEN='\033[0;32m'; YELLOW='\033[1;33m'; RED='\033[0;31m'; NC='\033[0m'
@@ -30,7 +30,7 @@ command -v curl &>/dev/null || fail "curl is required"
 
 echo ""
 echo "============================================="
-echo " NemoClaw Observer — n8n Workflow Import"
+echo " OpenClaw Observer — n8n Workflow Import"
 echo "============================================="
 echo ""
 
@@ -87,9 +87,9 @@ fi
 # ── Test webhook endpoint ─────────────────────────────────────────────────────
 echo ""
 echo "Testing manual webhook trigger..."
-WEBHOOK_RESP=$(curl -s -o /dev/null -w "%{http_code}" "$N8N_URL/webhook/nemoclaw-dashboard" || echo "000")
+WEBHOOK_RESP=$(curl -s -o /dev/null -w "%{http_code}" "$N8N_URL/webhook/openclaw-dashboard" || echo "000")
 if [ "$WEBHOOK_RESP" = "200" ]; then
-  ok "Webhook endpoint responding at $N8N_URL/webhook/nemoclaw-dashboard"
+  ok "Webhook endpoint responding at $N8N_URL/webhook/openclaw-dashboard"
 else
   warn "Webhook returned HTTP $WEBHOOK_RESP — it becomes active after first cron trigger"
 fi
@@ -101,6 +101,6 @@ echo "============================================="
 echo ""
 echo "  Workflow ID : $WORKFLOW_ID"
 echo "  Schedule    : every 6 hours"
-echo "  Webhook     : $N8N_URL/webhook/nemoclaw-dashboard"
-echo "  Verify      : open n8n UI → Workflows → NemoClaw Observer"
+echo "  Webhook     : $N8N_URL/webhook/openclaw-dashboard"
+echo "  Verify      : open n8n UI → Workflows → OpenClaw Observer"
 echo ""
