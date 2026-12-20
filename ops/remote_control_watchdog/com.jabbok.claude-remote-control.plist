@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- Keeps `claude remote-control` running at all times.
+       Restarts automatically on crash or exit.
+       Install: cp this file ~/Library/LaunchAgents/ && launchctl load -w ~/Library/LaunchAgents/com.jabbok.claude-remote-control.plist -->
+
+  <key>Label</key>
+  <string>com.jabbok.claude-remote-control</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <!-- Run caffeinate alongside claude remote-control so the Mac never sleeps
+         while the daemon is active. Both are killed together on stop. -->
+    <string>caffeinate -d -i -s &amp; exec /usr/local/bin/claude remote-control</string>
+  </array>
+
+  <!-- Working directory — change if your projects live elsewhere -->
+  <key>WorkingDirectory</key>
+  <string>/Users/mircea</string>
+
+  <!-- Restart immediately if the process exits for any reason -->
+  <key>KeepAlive</key>
+  <true/>
+
+  <!-- Start at login -->
+  <key>RunAtLoad</key>
+  <true/>
+
+  <!-- Throttle rapid-restart loops (seconds) -->
+  <key>ThrottleInterval</key>
+  <integer>10</integer>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/claude-remote-control.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/tmp/claude-remote-control-err.log</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin</string>
+    <key>HOME</key>
+    <string>/Users/mircea</string>
+  </dict>
+</dict>
+</plist>
