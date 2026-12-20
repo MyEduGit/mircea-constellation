@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "MelchiTruth",
+    "slug": "melchitruth-ios",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0a0a0a"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.jabbok.melchitruth"
+    },
+    "scheme": "melchitruth",
+    "extra": {
+      "googleClientId": "REPLACE_WITH_YOUR_WEB_CLIENT_ID"
+    }
+  }
+}
