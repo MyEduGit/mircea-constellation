@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native';
 
-export default function AuthScreen({ onSignIn, loading }) {
+export default function AuthScreen({ onSignIn, onReset, loading }) {
   return (
     <View style={s.root}>
       <Text style={s.icon}>✝</Text>
@@ -17,6 +17,12 @@ export default function AuthScreen({ onSignIn, loading }) {
       )}
 
       <Text style={s.hint}>Sign in with the channel owner account{'\n'}to see private & unlisted videos.</Text>
+
+      {onReset && (
+        <TouchableOpacity onPress={onReset} style={{ marginTop: 24 }}>
+          <Text style={{ color: '#333', fontSize: 12 }}>Change Client ID</Text>
+        </TouchableOpacity>
+      )}
     </View>
   );
 }
