@@ -4,7 +4,7 @@ import {
   StyleSheet, Linking, Alert,
 } from 'react-native';
 
-const REDIRECT_URI = 'https://auth.expo.io/@mircea8me.com/melchitruth-ios';
+const REDIRECT_URI = 'https://auth.expo.io/@mircea8s-team/melchitruth-ios';
 
 const STEPS = [
   {
