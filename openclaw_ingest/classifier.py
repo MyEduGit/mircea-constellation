@@ -43,6 +43,11 @@ PROJECTS: dict[str, list[str]] = {
     "lobsterbot":           ["lobsterbot"],
     "phd-triune-monism":    ["phd-triune", "triune monism", "triune-monism", "phd"],
     "MelchizedekTruth":     ["melchizedektruth", "melchizedek truth"],
+    # Messages to Stephanos = Dr Geaboc / JRP sermon archive. A separate
+    # source from MelchizedekTruth (Urantia Book); never merge the two.
+    "MessagesToStephanos":  ["messagestostephanos", "messagetostephanos",
+                             "messages to stephanos", "message to stephanos",
+                             "stephanos-archive"],
     "johnmark":             ["johnmark.io", "john mark"],
 }
 
