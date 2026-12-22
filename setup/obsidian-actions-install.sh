@@ -182,6 +182,11 @@ cat > "$PLIST_FILE" <<PLIST_EOF
 <dict>
   <key>Label</key>
   <string>com.mircea.obsidian-event-bridge</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>
