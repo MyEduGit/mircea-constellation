@@ -70,7 +70,10 @@ printf '\n'
 
 # --- Stray vaults --------------------------------------------------------
 printf '## Stray .obsidian directories on disk (excluding ~/Library)\n'
-mapfile -t strays < <(find "$HOME" -name ".obsidian" -type d 2>/dev/null | grep -v "/Library/" || true)
+strays=()
+while IFS= read -r s; do
+  [[ -n "$s" ]] && strays+=("$s")
+done < <(find "$HOME" -name ".obsidian" -type d 2>/dev/null | grep -v "/Library/" || true)
 if (( ${#strays[@]} == 0 )); then
   printf '  (none)\n'
 else
