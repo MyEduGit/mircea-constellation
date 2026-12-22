@@ -54,7 +54,10 @@ ok "obsidian.json found"
 # ── Step 1: Discover vaults ──────────────────────────────────────────────────
 say "Discovering vaults"
 
-mapfile -t vault_paths < <(jq -r '.vaults // {} | to_entries[] | .value.path' "$OBSIDIAN_JSON")
+vault_paths=()
+while IFS= read -r vp; do
+  [[ -n "$vp" ]] && vault_paths+=("$vp")
+done < <(jq -r '.vaults // {} | to_entries[] | .value.path' "$OBSIDIAN_JSON")
 
 if (( ${#vault_paths[@]} == 0 )); then
   err "No vaults registered in obsidian.json."
